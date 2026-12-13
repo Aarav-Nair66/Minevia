@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#160e13">
+  <title>Minevia — 1.8.9 Tier Testing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><img src="/logo.webp" alt="Minevia logo"><span>minevia</span></a>
+    <nav id="topNav"><a href="#" data-view="leaderboard">Leaderboards</a><a href="#" data-view="results">Results</a><a href="#" data-view="announcements">Announcements</a></nav>
+    <div class="top-actions"><span id="userChip" class="user-chip hidden"></span><button id="authButton" class="btn btn-outline">Sign in</button></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> LEGACY 1.8.9 COMPETITIVE TESTING</div>
+          <h1>Prove your skill.<br><span>Earn your tier.</span></h1>
+          <p class="hero-sub">A competitive home for Minecraft 1.8.9 PvP players. Get tested by our team, track your progress, and climb the Minevia rankings.</p>
+          <div class="hero-actions"><button class="btn btn-primary" id="heroJoin">Get tested <span>↗</span></button><button class="btn btn-quiet" data-view="leaderboard">Explore rankings</button></div>
+          <div class="hero-stats"><div><strong>1.8.9</strong><small>LEGACY PVP</small></div><i></i><div><strong>05</strong><small>GAME MODES</small></div><i></i><div><strong>20D</strong><small>RETEST WINDOW</small></div></div>
+        </div>
+        <div class="hero-art">
+          <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+          <div class="rank-card card-top"><span class="rank-icon">✦</span><div><b>YOUR NEXT RANK</b><small>Make every duel count.</small></div><span class="rank-arrow">↗</span></div>
+          <div class="hero-emblem"><img src="/logo.webp" alt="Minevia"></div>
+          <div class="rank-card card-bottom"><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div><div><b>THE GRIND NEVER STOPS</b><small>Build your legacy.</small></div><span class="online-pill">LIVE</span></div>
+        </div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">THE MINEVIA EXPERIENCE</div><h2>Built for the <span>1.8.9 era.</span></h2></div><p>One place for fair testing, transparent rankings, and a community that takes PvP seriously.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">⌁</div><h3>Verified testing</h3><p>Connect with an assigned tester in a private room and share screenshots while you play.</p></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>Live rankings</h3><p>Every result contributes points to your profile and the global leaderboard.</p></article>
+        <article class="feature"><div class="feature-icon">◎</div><h3>Your player profile</h3><p>Track your tier history, testing dates, mode-by-mode progress, and current rank.</p></article>
+      </div>
+      <div class="section-head mode-head"><div><div class="eyebrow">CHOOSE YOUR DISCIPLINE</div><h2>Five ways to <span>prove it.</span></h2></div></div>
+      <div id="modeCards" class="mode-grid"></div>
+    </section>
+
+    <section id="leaderboardView" class="view hidden">
+      <div class="page-heading"><div class="eyebrow">THE COMPETITIVE LADDER</div><h1>Legacy <span>rankings.</span></h1><p>Player points are calculated from each mode's current effective tier.</p></div>
+      <div class="panel"><div class="panel-top"><div><h2>Overall leaderboard</h2><small>Minevia · Minecraft 1.8.9</small></div><span class="live-label"><i></i> LIVE DATA</span></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>REGION</th><th>MODE TIERS</th><th>POINTS</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div></div>
+    </section>
+
+    <section id="profileView" class="view hidden"><div id="profileContent"></div></section>
+    <section id="resultsView" class="view hidden"><div class="page-heading"><div class="eyebrow">RECENT TESTS</div><h1>Latest <span>results.</span></h1></div><div id="resultsList" class="stack"></div></section>
+    <section id="announcementsView" class="view hidden"><div class="page-heading"><div class="eyebrow">FROM THE TEAM</div><h1>Announcements<span>.</span></h1></div><div id="announcementList" class="stack"></div><div id="announcementComposer" class="panel hidden"></div></section>
+
+    <section id="appView" class="view hidden">
+      <div class="app-shell">
+        <aside class="sidebar">
+          <div class="side-label">WORKSPACE</div>
+          <button class="side-link active" data-tab="overview">◈ <span>Overview</span></button>
+          <button class="side-link" data-tab="queue" id="queueTab">⌁ <span>Testing queue</span></button>
+          <button class="side-link" data-tab="rooms">▣ <span>Test rooms</span></button>
+          <button class="side-link" data-tab="general">◉ <span>General chat</span></button>
+          <button class="side-link" data-tab="support">✉ <span>Support tickets</span></button>
+          <div class="side-label side-label-spaced">DISCOVER</div>
+          <button class="side-link" data-view="leaderboard">↗ <span>Leaderboards</span></button>
+          <button class="side-link" data-view="announcements">▤ <span>Announcements</span></button>
+          <div id="staffSide" class="hidden"><div class="side-label side-label-spaced">STAFF TOOLS</div><button class="side-link" data-tab="tester">✦ <span>Tester panel</span></button><button class="side-link" data-tab="moderation">⚙ <span>Moderation</span></button></div>
+          <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar" id="sideAvatar">?</div><div><b id="sideIgn">Player</b><small id="sideRole">PLAYER</small></div><button id="logoutButton" title="Sign out">↪</button></div></div>
+        </aside>
+        <div class="app-content">
+          <div id="tab-overview" class="tab-content">
+            <div class="welcome-row"><div><div class="eyebrow">YOUR MINEVIA SPACE</div><h1>Welcome back, <span id="welcomeIgn">player</span>.</h1><p>Your next milestone starts here.</p></div><button class="btn btn-primary" id="quickTest">Join a queue ↗</button></div>
+            <div class="dashboard-stats" id="dashboardStats"></div>
+            <div class="two-col"><div class="panel"><div class="panel-top"><h2>Your tiers</h2><small>By game mode</small></div><div id="myTiers" class="tier-list"></div></div><div class="panel"><div class="panel-top"><h2>Latest announcement</h2><small>From Minevia</small></div><div id="latestAnnouncement" class="announcement-preview"></div></div></div>
+          </div>
+          <div id="tab-queue" class="tab-content hidden"><div class="page-heading compact"><div class="eyebrow">LIVE MATCHMAKING</div><h1>Testing <span>queue.</span></h1><p>Visible to testers and staff. Players can see their own queue status.</p></div><div id="queueContent"></div></div>
+          <div id="tab-rooms" class="tab-content hidden"><div class="page-heading compact"><div class="eyebrow">PRIVATE TESTING</div><h1>Your test <span>rooms.</span></h1></div><div id="roomsContent" class="stack"></div></div>
+          <div id="tab-general" class="tab-content hidden"><div class="page-heading compact"><div class="eyebrow">COMMUNITY</div><h1>General <span>chat.</span></h1><p>Keep it respectful. Staff moderation applies.</p></div><div id="generalChat" class="chat-box"></div></div>
+          <div id="tab-support" class="tab-content hidden"><div class="page-heading compact"><div class="eyebrow">WE'RE HERE TO HELP</div><h1>Support <span>desk.</span></h1></div><div class="two-col support-layout"><div class="panel"><h2>Open a ticket</h2><form id="ticketForm" class="form-stack"><label>What do you need help with?<select name="category"><option>Harassment</option><option>Hacking</option><option>Higher tier request</option><option>Staff application</option><option>Other</option></select></label><label>Subject<input name="subject" required maxlength="100" placeholder="A short summary"></label><label>Details<textarea name="body" required maxlength="2000" rows="5" placeholder="Explain your concern..."></textarea></label><button class="btn btn-primary">Submit ticket</button></form></div><div class="panel"><div class="panel-top"><h2>Your tickets</h2><small>Track requests</small></div><div id="ticketList"></div></div></div></div>
+          <div id="tab-tester" class="tab-content hidden"><div class="page-heading compact"><div class="eyebrow">STAFF WORKSPACE</div><h1>Tester <span>panel.</span></h1><p>Join only the game-mode queues assigned to your tester role.</p></div><div id="testerContent"></div></div>
+          <div id="tab-moderation" class="tab-content hidden"><div class="page-heading compact"><div class="eyebrow">CONTROL ROOM</div><h1>Moderation <span>panel.</span></h1><p>Manage people, roles, staff applications, and platform notices.</p></div><div id="moderationContent"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><img src="/logo.webp" alt=""><span>minevia</span></a><span>Independent community project · Not affiliated with Mojang or Microsoft.</span><span>© <b id="year"></b> MINEVIA</span></footer>
+
+  <div id="authModal" class="modal hidden"><div class="modal-backdrop"></div><div class="modal-card"><button class="modal-close" id="closeAuth">×</button><div class="eyebrow">WELCOME TO MINEVIA</div><h2 id="authTitle">Sign in.</h2><p id="authSubtitle">Enter your account details to continue.</p><div class="auth-switch"><button class="active" data-auth="login">Sign in</button><button data-auth="register">Create account</button></div><form id="authForm" class="form-stack"><label>Minecraft IGN<input name="ign" required autocomplete="username" placeholder="Your in-game name"></label><label id="passwordLabel">Password<input name="password" type="password" required minlength="10" autocomplete="current-password" placeholder="Your password"></label><div id="registerFields" class="hidden"><label>Region<select name="region"><option value="AS">Asia (AS)</option><option value="EU">Europe (EU)</option><option value="NA">North America (NA)</option></select></label><label>Game mode<select name="mode" id="authMode"></select></label></div><button class="btn btn-primary full">Continue <span>↗</span></button></form><small class="fine-print">By continuing, you agree to follow Minevia community rules.</small></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
